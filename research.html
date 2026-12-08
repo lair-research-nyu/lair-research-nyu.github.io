@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | LAIR @ NYU</title>
+<meta name="description" content="Research projects at the Lab for Autonomous and Intelligent Robotics, NYU.">
+<meta property="og:title" content="Research | LAIR @ NYU">
+<meta property="og:description" content="Research projects at the Lab for Autonomous and Intelligent Robotics, NYU.">
+<meta property="og:image" content="https://lair-research-nyu.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<script>if (localStorage.getItem('lair-theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="34" height="34"><span><b>LAIR</b><span>Lab for Autonomous and Intelligent Robotics, NYU</span></span></a>
+  <nav><a href="index.html">Home</a><a href="research.html" aria-current="page">Research</a><a href="people.html">People</a><a href="publications.html">Publications</a><button id="theme" type="button">Dark mode</button></nav>
+</div></header>
+
+<main class="wrap">
+<h1>Research</h1>
+<p class="sub">We work on robots that learn from demonstration, and we test them where conditions are hard to control.</p>
+
+<h2 style="margin-top:0">Embodied at Sea</h2>
+<p>Policies that learn manipulation from demonstrations are trained almost entirely on land. We collected 1,616 episodes of underwater manipulation data in calm and turbulent water, used them to train vision-language-action models, and ran the resulting policies on a real ROV. In the pool, the best model reached a 93.3% overall success rate across three tasks, counting partial successes. We then took the robot to Malta, to Manoel Island Marina and to the WWII wreck <i>Coralita X127</i>, where an Action Chunking Transformer policy clearly outperformed a generalist VLA on grasping and mooring.</p>
+<p>This work is a collaboration with Prof. Timothy Gambin at the University of Malta. <a href="https://arxiv.org/abs/2610.38199">Paper</a> &middot; <a href="https://lair-research-nyu.github.io/Embodied-at-Sea/">Project page</a></p>
+<div class="video">
+  <img src="assets/malta-marina-night.webp" alt="The robot's lights glowing under the surface of a marina at night" loading="lazy" width="1600" height="1200">
+  <button type="button" data-id="ExM9tkt8CEE" aria-label="Play the Embodied at Sea video">&#9654;</button>
+</div>
+<div class="clips">
+  <figure><video data-loop muted loop playsinline preload="none" poster="assets/rollouts/post.jpg" src="assets/rollouts/post.mp4" aria-label="Mooring on a post, wreck"></video><figcaption>Mooring on a post, wreck</figcaption></figure>
+  <figure><video data-loop muted loop playsinline preload="none" poster="assets/rollouts/rope.jpg" src="assets/rollouts/rope.mp4" aria-label="Mooring on a rope, wreck"></video><figcaption>Mooring on a rope, wreck</figcaption></figure>
+  <figure><video data-loop muted loop playsinline preload="none" poster="assets/rollouts/ladder-day.jpg" src="assets/rollouts/ladder-day.mp4" aria-label="Mooring on a ladder, marina"></video><figcaption>Mooring on a ladder, marina</figcaption></figure>
+  <figure><video data-loop muted loop playsinline preload="none" poster="assets/rollouts/ladder-night.jpg" src="assets/rollouts/ladder-night.mp4" aria-label="The same task at night"></video><figcaption>The same task at night</figcaption></figure>
+</div>
+
+<h2 id="other">More projects</h2>
+<div class="cards two">
+<div class="card"><img src="assets/project-bimanual.webp" alt="A two-armed robot reaching toward coloured cubes on a workbench" loading="lazy" width="980" height="640"><div class="body"><h3>Bimanual manipulation with vision-language-action models</h3><p>We are developing new strategies for bimanual manipulation using VLA models. The focus is on industrial applications that require repetitive but difficult manipulation tasks.</p><p >With Co-PI Prof. Ludovic Righetti and Ultra.</p></div></div>
+<div class="card"><video data-loop muted loop playsinline preload="none" poster="assets/r2s-lab-bench-splat.jpg" src="assets/r2s-lab-bench-splat.mp4" aria-label="3D reconstruction of the lab bench"></video><div class="body"><h3>Real-to-sim-to-real for multi-robot policies</h3><p>Collecting demonstrations on real robots is slow. We reconstruct the real workcell in simulation from video, generate demonstrations there, and study how well simulated data can stand in for real teleoperation.</p></div></div>
+<div class="card"><img src="assets/project-shark.webp" alt="An autonomous surface vehicle at sea" loading="lazy" width="960" height="557"><div class="body"><h3>Autonomous control for shark tracking</h3><p>Our goal is to equip autonomous surface vehicles with control algorithms for tracking and following sharks.</p><p >With Dr. Chris Lowe, CSULB Shark Lab.</p></div></div>
+<div class="card"><img src="assets/project-shipwreck.webp" alt="An autonomous underwater vehicle in open water" loading="lazy" width="960" height="539"><div class="body"><h3>Autonomous robot control for shipwreck mapping</h3><p>We are researching machine-learned control that allows underwater robots to circumnavigate shipwrecks, giving archaeologists horizontal views of a site.</p><p >With Prof. Timothy Gambin, University of Malta.</p></div></div>
+</div>
+
+<h2>In progress</h2>
+<div class="cards">
+<div class="card plain"><div class="body"><h3>Cross-medium transfer</h3><p>Underwater demonstrations are expensive to collect. We are studying how much of an underwater manipulation policy can be learned from data recorded above water.</p></div></div>
+<div class="card plain"><div class="body"><h3>Human-robot coordination</h3><p>VLA policies for tasks that a person and a robot do together, starting with handing objects back and forth.</p></div></div>
+<div class="card plain"><div class="body"><h3>Structure-climbing robot</h3><p>A robot that climbs structures autonomously, designed and built in the lab.</p></div></div>
+</div>
+</main>
+<div class="band" id="contact"><div class="wrap">
+  <div><h3>Contact</h3><p>Prof. Christopher Clark<br><a href="mailto:c.clark@nyu.edu">c.clark@nyu.edu</a></p></div>
+  <div><h3>Find us</h3><p>Center for Robotics and Embodied Intelligence<br>370 Jay Street, Brooklyn, NY 11201</p></div>
+  <div><h3>Elsewhere</h3><p><a href="https://github.com/lair-research-nyu">GitHub</a><br><a href="https://engineering.nyu.edu/research/centers/nyu-center-robotics-and-embodied-intelligence-creo">CREO at NYU</a></p></div>
+</div></div>
+<footer><div class="wrap">
+  <span>&copy; 2026 Lab for Autonomous and Intelligent Robotics, New York University</span>
+  <a href="legacy/">Previous version of this site</a>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
