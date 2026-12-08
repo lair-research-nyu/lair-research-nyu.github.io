@@ -1,0 +1,185 @@
+// One entry per current member. person.html?id=<id> shows the entry as a profile page.
+// website: full URL of a personal site. bio: a few sentences on their research.
+// Either may be left empty: the profile simply leaves it out.
+window.LAIR_PEOPLE = [
+  {
+    "id": "hagop-stephanos-abedjian",
+    "name": "Hagop Stephanos Abedjian",
+    "area": "Human-robot coordination",
+    "email": "hsa5376@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "kevin-angers",
+    "name": "Kevin Angers",
+    "area": "RL for VLAs and World Models",
+    "email": "ka3658@nyu.edu",
+    "photo": "assets/people/kevin-angers.webp",
+    "website": "https://kevinangers.github.io/",
+    "bio": "Kevin is a second-year master’s student in electrical engineering at NYU Tandon. His research at LAIR explores how reinforcement learning, world models, and vision-language-action models can help robots learn from experience and adapt to changing conditions in real-world manipulation tasks."
+  },
+  {
+    "id": "anabelle-brodsky",
+    "name": "Anabelle Brodsky",
+    "area": "Structure-climbing robot",
+    "email": "asb10159@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "max-cao",
+    "name": "Ke Han (Max) Cao",
+    "area": "",
+    "email": "max.cao@nyu.edu",
+    "photo": "assets/people/max-cao.webp",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "kamil-imam",
+    "name": "Kamil Imam",
+    "area": "Underwater robot hardware",
+    "email": "mki4908@nyu.edu",
+    "photo": "assets/people/kamil-imam.webp",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "lakshya-jain",
+    "name": "Lakshya Jain",
+    "area": "Sim-to-real, multi-robot policies",
+    "email": "lj2515@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "victoria-jiang",
+    "name": "Victoria Jiang",
+    "area": "Underwater manipulation",
+    "email": "vj2300@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "jnanasree-konda",
+    "name": "Jnanasree Konda",
+    "area": "",
+    "email": "jk9286@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "nitish-ks",
+    "name": "Nitish KS",
+    "area": "Underwater manipulation",
+    "email": "nk4277@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "xiaoya-li",
+    "name": "Xiaoya Li",
+    "area": "",
+    "email": "xl6289@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "luca-macesanu",
+    "name": "Luca Macesanu",
+    "area": "Underwater manipulation, in-context learning",
+    "email": "lim2045@nyu.edu",
+    "photo": "assets/people/luca-macesanu.webp",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "siddarth-nilol",
+    "name": "Siddarth Nilol",
+    "area": "VLA policies for manipulation",
+    "email": "sk12590@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "neer-patel",
+    "name": "Neer Patel",
+    "area": "Shark tracking",
+    "email": "np3312@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "greta-perez-haiek",
+    "name": "Greta Perez-Haiek",
+    "area": "Underwater manipulation",
+    "email": "gp2583@nyu.edu",
+    "photo": "assets/people/greta-perez-haiek.webp",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "matteo-piras",
+    "name": "Matteo Piras",
+    "area": "Legged and climbing robots",
+    "email": "mp7471@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "pierrick-rugery",
+    "name": "Pierrick Rugery",
+    "area": "Underwater perception",
+    "email": "pr2730@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "aadhav-sivakumar",
+    "name": "Aadhav Sivakumar",
+    "area": "Sim-to-real, multi-robot policies",
+    "email": "as20436@nyu.edu",
+    "photo": "assets/people/aadhav-sivakumar.webp",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "dana-sy-ching",
+    "name": "Dana Sy-Ching",
+    "area": "",
+    "email": "dsc462@nyu.edu",
+    "photo": "assets/people/dana-sy-ching.webp",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "sriya-tulluri",
+    "name": "Sriya Tulluri",
+    "area": "Structure-climbing robot",
+    "email": "st5745@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  },
+  {
+    "id": "toan-vu",
+    "name": "Toan Vu",
+    "area": "Human-robot coordination",
+    "email": "tkv217@nyu.edu",
+    "photo": "",
+    "website": "",
+    "bio": ""
+  }
+];

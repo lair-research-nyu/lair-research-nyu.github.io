@@ -41,6 +41,7 @@ The site is plain static HTML with no build step. GitHub Pages serves the `main`
 | `index.html` | Home: intro, featured project, news, contact |
 | `research.html` | All research projects and field sites |
 | `people.html` | Director, current members, alumni |
+| `person.html` | One member's profile, chosen by `?id=` and filled from `assets/people.js` |
 | `publications.html` | Full publication list with filter and search |
 | `assets/site.css`, `assets/site.js` | Styles and scripts shared by every page |
 | `assets/` | Images and short video clips |
@@ -56,7 +57,8 @@ Then open <http://localhost:8000/>.
 
 ### Common edits
 
-- **Add a member**: add an `<li>` to the `roster` list in `people.html`.
+- **Add a member**: add an `<li>` to the `members` list in `people.html`, with its card linking to `person.html?id=<id>`, and add an entry with the same `id` to `assets/people.js`.
+- **Edit a profile**: in `assets/people.js`, set `website` (a full URL) and `bio` (a few sentences on their research; a blank line starts a new paragraph). Empty fields are left off the page.
 - **Add a publication**: add an `<li class="pub" data-type="...">` at the top of the list in `publications.html`. `data-type` is one of `preprint`, `journal`, `conference`, `book`, `thesis`. The counts on the filter tabs are written by hand, so update those too.
 - **Add a project**: copy one of the `<li>` blocks in the `index` list in `research.html`.
 - **Add a news item**: add an `<li>` at the top of the `entries` list in `index.html`.

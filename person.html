@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member profile | LAIR @ NYU</title>
+<meta name="description" content="Current members and alumni of the Lab for Autonomous and Intelligent Robotics, NYU.">
+<meta property="og:title" content="People | LAIR @ NYU">
+<meta property="og:description" content="Current members and alumni of the Lab for Autonomous and Intelligent Robotics, NYU.">
+<meta property="og:image" content="https://lair-research-nyu.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<script>if (localStorage.getItem('lair-theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="34" height="34"><span><b>LAIR</b><span>Lab for Autonomous and Intelligent Robotics, NYU</span></span></a>
+  <nav><a href="index.html">Home</a><a href="research.html">Research</a><a href="people.html" aria-current="page">People</a><a href="publications.html">Publications</a><button id="theme" type="button">Dark mode</button></nav>
+</div></header>
+
+<main class="wrap profile">
+<a class="back" href="people.html">&larr; All people</a>
+<div class="pi" id="profile">
+  <div class="av" aria-hidden="true"></div>
+  <div>
+    <h1>Member profile</h1>
+    <p class="area">This profile needs JavaScript to load. Every member is listed on the <a href="people.html">People page</a>.</p>
+  </div>
+</div>
+</main>
+<script src="assets/people.js"></script>
+<script>
+// Fills the profile from assets/people.js using the ?id= in the address.
+(function () {
+  const id = new URLSearchParams(location.search).get('id');
+  const p = (window.LAIR_PEOPLE || []).find(x => x.id === id);
+  const box = document.getElementById('profile');
+  const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  if (!p) {
+    box.replaceChildren(el('div', {}, el('h1', { textContent: 'Person not found' }),
+      el('p', { className: 'area' }, 'There is no member with that link. See everyone on the ', el('a', { href: 'people.html', textContent: 'People page' }), '.')));
+    return;
+  }
+  document.title = p.name + ' | LAIR @ NYU';
+  const desc = p.bio || p.area || ('Member of the Lab for Autonomous and Intelligent Robotics, NYU.');
+  document.querySelector('meta[name="description"]').content = desc;
+  const pic = p.photo
+    ? el('img', { src: p.photo, alt: p.name, width: 240, height: 240 })
+    : el('div', { className: 'av', textContent: p.name.replace(/\(.*?\)/g, '').split(/\s+/).filter(Boolean).map((w, i, a) => i === 0 || i === a.length - 1 ? w[0] : '').join('') });
+  if (!p.photo) pic.setAttribute('aria-hidden', 'true');
+  const text = el('div', {}, el('h1', { textContent: p.name }));
+  if (p.area) text.append(el('p', { className: 'area', textContent: p.area }));
+  if (p.bio) p.bio.split(/\n\s*\n/).forEach(para => text.append(el('p', { textContent: para })));
+  const links = el('p', { className: 'links' });
+  if (p.website) links.append(el('a', { href: p.website, textContent: p.website.replace(/^https?:\/\//, '').replace(/\/$/, '') }));
+  links.append(el('a', { href: 'mailto:' + p.email, textContent: p.email }));
+  text.append(links);
+  box.replaceChildren(pic, text);
+})();
+</script>
+<div class="band" id="contact"><div class="wrap">
+  <div><h3>Contact</h3><p>Prof. Christopher Clark<br><a href="mailto:c.clark@nyu.edu">c.clark@nyu.edu</a></p></div>
+  <div><h3>Find us</h3><p>Center for Robotics and Embodied Intelligence<br>370 Jay Street, Brooklyn, NY 11201</p></div>
+  <div><h3>Elsewhere</h3><p><a href="https://github.com/lair-research-nyu">GitHub</a><br><a href="https://engineering.nyu.edu/research/centers/nyu-center-robotics-and-embodied-intelligence-creo">CREO at NYU</a></p></div>
+</div></div>
+<footer><div class="wrap">
+  <span>&copy; 2026 Lab for Autonomous and Intelligent Robotics, New York University</span>
+  <a href="legacy/">Previous version of this site</a>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
