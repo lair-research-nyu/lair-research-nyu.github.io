@@ -144,7 +144,9 @@ main.wrap>*:last-child{margin-bottom:0}
 .pi h3{font-size:1.5rem;font-weight:700}
 .members{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}
 .members li{border:1px solid var(--line);border-radius:8px;padding:1rem .9rem;text-align:center}
-.members .av{line-height:1;display:grid;place-items:center;width:64px;height:64px;margin:0 auto .6rem;border-radius:50%;background:color-mix(in srgb,var(--link) 14%,var(--bg));color:var(--link);font-weight:700;font-size:1.25rem;letter-spacing:.02em}
+.members a{display:block;font-size:.85rem;margin-top:.35rem;word-break:break-all}
+.members img.av{object-fit:cover;padding:0}
+.members .av{line-height:1;display:grid;place-items:center;width:88px;height:88px;margin:0 auto .6rem;border-radius:50%;background:color-mix(in srgb,var(--link) 14%,var(--bg));color:var(--link);font-weight:700;font-size:1.5rem;letter-spacing:.02em}
 .members b{font-size:1rem;line-height:1.25}
 .members b+span{margin-top:.2rem}
 details.alum{border-top:1px solid var(--line)}
