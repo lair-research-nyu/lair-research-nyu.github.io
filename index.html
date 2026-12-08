@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAIR @ NYU | Lab for Autonomous and Intelligent Robotics</title>
+<meta name="description" content="The Lab for Autonomous and Intelligent Robotics at NYU develops robotics algorithms, ML models, and control systems motivated by in-the-wild applications.">
+<meta name="theme-color" content="#57068c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LAIR @ NYU | Lab for Autonomous and Intelligent Robotics">
+<meta property="og:description" content="Robotics algorithms, ML models, and control systems motivated by in-the-wild applications.">
+<meta property="og:url" content="https://lair-research-nyu.github.io/">
+<meta property="og:image" content="https://lair-research-nyu.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
+<link rel="preload" as="image" href="assets/hero-auv.webp">
+<script>try{var t=localStorage.getItem('lair-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  --violet:#57068c; --violet-strong:#3d0466; --accent:#57068c; --signal:#f5c400;
+  --bg:#fbfaf7; --surface:#ffffff; --surface-2:#f3f0f7; --ink:#15121c; --muted:#5d5869; --line:#e4dfec;
+  --shadow:0 1px 2px rgba(21,18,28,.05),0 12px 32px -12px rgba(21,18,28,.18);
+  --radius:18px; --wrap:1140px;
+  --display:"Sora",ui-sans-serif,system-ui,sans-serif; --body:"Inter",ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --accent:#c39bff; --bg:#0c0a12; --surface:#15121e; --surface-2:#1c1828; --ink:#f1eef7; --muted:#a59fb5; --line:#2a2538;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);
+}}
+:root[data-theme="dark"]{
+  --accent:#c39bff; --bg:#0c0a12; --surface:#15121e; --surface-2:#1c1828; --ink:#f1eef7; --muted:#a59fb5; --line:#2a2538;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-underline-offset:.2em}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0 0 1em;text-wrap:pretty}
+ul{list-style:none;margin:0;padding:0}
+small{color:var(--muted);font-size:.875rem}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 2.5rem,var(--wrap));margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:100;background:var(--surface);padding:.6rem 1rem;border-radius:8px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,box-shadow .25s,color .25s;color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:1.5rem;height:68px}
+.brand{display:flex;align-items:center;gap:.7rem;font:700 1.05rem var(--display);color:inherit;text-decoration:none;letter-spacing:.01em}
+.brand img{width:34px;height:34px;border-radius:9px}
+.nav nav{margin-left:auto;display:flex;gap:.25rem}
+.nav nav a{color:inherit;text-decoration:none;font-size:.95rem;font-weight:500;padding:.45rem .8rem;border-radius:999px;opacity:.86;transition:opacity .2s,background .2s}
+.nav nav a:hover,.nav nav a[aria-current="true"]{opacity:1;background:color-mix(in srgb,currentColor 12%,transparent)}
+.icon-btn{appearance:none;border:0;background:color-mix(in srgb,currentColor 10%,transparent);color:inherit;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:19px;height:19px}
+#menu-btn{display:none}
+.nav.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.sun{display:none}
+:root[data-theme="dark"] .sun{display:block}:root[data-theme="dark"] .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sun{display:block}:root:not([data-theme="light"]) .moon{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,860px);display:grid;align-items:end;color:#fff;background:#06202a;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:-2;animation:drift 26s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(180deg,rgba(8,6,16,.55) 0%,rgba(8,6,16,0) 28%),
+  linear-gradient(75deg,rgba(18,6,34,.88) 0%,rgba(18,6,34,.55) 45%,rgba(18,6,34,0) 75%),
+  linear-gradient(0deg,rgba(8,6,16,.75) 0%,rgba(8,6,16,0) 40%)}
+@keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.1) translate3d(-1.2%,-1%,0)}}
+.hero .wrap{padding:9rem 0 4.5rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font:600 .8rem var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.hero .eyebrow{color:var(--signal)}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:700;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--signal)}
+.hero p{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:54ch;margin:1.4rem 0 2rem;color:rgba(255,255,255,.86)}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font:600 1rem var(--display);text-decoration:none;padding:.85rem 1.4rem;border-radius:999px;border:1.5px solid transparent;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--signal);color:#17130a}
+.btn.ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.solid{background:var(--violet);color:#fff}
+.btn.outline{border-color:var(--line);color:var(--ink);background:var(--surface)}
+
+/* stats */
+.stats{background:var(--violet);color:#fff}
+.stats ul{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats li{padding:1.7rem 1rem;text-align:center;border-left:1px solid rgba(255,255,255,.16)}
+.stats li:first-child{border-left:0}
+.stats b{display:block;font:700 clamp(1.8rem,4vw,2.6rem)/1 var(--display)}
+.stats span{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.82}
+
+section{padding:clamp(4rem,9vw,7rem) 0}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem 2rem;margin-bottom:2.6rem}
+.head h2{font-size:clamp(2rem,4.4vw,3.1rem);max-width:20ch}
+.head p{max-width:44ch;color:var(--muted);margin:0}
+
+/* about */
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.about .lead{font:500 clamp(1.3rem,2.3vw,1.7rem)/1.4 var(--display);letter-spacing:-.01em}
+.about p{color:var(--muted)}.about .lead{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.chips li{border:1px solid var(--line);background:var(--surface);padding:.4rem .9rem;border-radius:999px;font-size:.92rem;font-weight:500}
+.journey{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow)}
+.journey h3{font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.3rem}
+.journey ol{list-style:none;margin:0;padding:0;position:relative}
+.journey ol::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.journey li{position:relative;padding:0 0 1.15rem 2rem;font-weight:500}
+.journey li:last-child{padding-bottom:0}
+.journey li::before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--muted)}
+.journey li.now{color:var(--accent);font-weight:700}
+.journey li.now::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
+.journey small{display:block;font-weight:400}
+
+/* research */
+#research{background:var(--surface-2)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .3s}
+.card:hover{transform:translateY(-5px)}
+.card figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:#0c2a35}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.05)}
+.card div{padding:1.5rem 1.5rem 1.7rem}
+.card .kicker{font:600 .75rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:1.3rem;margin:.5rem 0 .7rem;line-height:1.2}
+.card p{color:var(--muted);font-size:.98rem;margin:0}
+
+/* people */
+.pi{display:grid;grid-template-columns:auto 1fr;gap:1.8rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow);margin-bottom:2.6rem}
+.pi img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid var(--surface-2)}
+.pi h3{font-size:1.7rem}.pi .role{color:var(--muted);margin:.3rem 0 1rem}
+.pi .actions .btn{padding:.55rem 1.1rem;font-size:.92rem}
+.sub{font:600 .85rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.9rem;margin-bottom:2.6rem}
+.person{display:flex;align-items:center;gap:.85rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem}
+.person strong{display:block;line-height:1.25}
+.avatar{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 .9rem var(--display);color:#fff;background:linear-gradient(135deg,var(--violet),#8a3fd1)}
+.alumni{border-top:1px solid var(--line)}
+.alumni:last-of-type{border-bottom:1px solid var(--line)}
+.alumni summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;list-style:none;padding:1.05rem .2rem;font:600 1.12rem var(--display)}
+.alumni summary::-webkit-details-marker{display:none}
+.alumni summary::after{content:"+";font:400 1.5rem/1 var(--display);color:var(--muted);transition:transform .2s}
+.alumni[open] summary::after{transform:rotate(45deg)}
+.alumni .count{margin-left:auto;font:500 .85rem var(--body);color:var(--muted);background:var(--surface-2);padding:.15rem .65rem;border-radius:999px}
+.alumni ul{columns:4 180px;column-gap:2rem;padding:.2rem .2rem 1.5rem}
+.alumni li{break-inside:avoid;padding:.2rem 0;font-size:.97rem}
+
+/* publications */
+#publications{background:var(--surface-2)}
+.tools{display:flex;flex-wrap:wrap;gap:.8rem 1rem;align-items:center;margin-bottom:1.6rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem}
+.tabs button{appearance:none;font:500 .93rem var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.5rem .95rem;cursor:pointer}
+.tabs button span{color:var(--muted);margin-left:.3rem;font-size:.85em}
+.tabs button[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.tabs button[aria-pressed="true"] span{color:rgba(255,255,255,.75)}
+.search{margin-left:auto;position:relative;flex:1 1 240px;max-width:340px}
+.search input{width:100%;font:inherit;font-size:.97rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem .6rem 2.6rem}
+.search svg{position:absolute;left:.95rem;top:50%;translate:0 -50%;width:17px;height:17px;color:var(--muted)}
+.pubs{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.pub{display:grid;grid-template-columns:4.2rem 1fr auto;gap:1.1rem;align-items:baseline;padding:1.05rem 1.5rem;border-top:1px solid var(--line)}
+.pub:first-child{border-top:0}
+.pub[hidden]{display:none}
+.pub .year{font:700 1rem var(--display);color:var(--accent)}
+.pub p{margin:0;font-size:.98rem;line-height:1.55}
+.pub .tag{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pub-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.3rem;color:var(--muted);font-size:.95rem}
+#more{appearance:none;cursor:pointer;font:600 .95rem var(--display)}
+#empty{padding:2.5rem 1.5rem;text-align:center;color:var(--muted)}
+
+/* news */
+.post{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.post figure{margin:0;min-height:320px}
+.post img{width:100%;height:100%;object-fit:cover}
+.post div{padding:clamp(1.6rem,4vw,3rem);align-self:center}
+.post time{font:600 .8rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.post h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:.6rem 0 1rem}
+.post p{color:var(--muted)}
+.post .by{font-size:.92rem;margin:0}
+
+/* contact + footer */
+#contact{background:linear-gradient(135deg,var(--violet-strong),var(--violet) 60%,#7b2cbf);color:#fff;text-align:center}
+#contact .eyebrow{color:var(--signal)}
+#contact h2{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch;margin:0 auto 1rem}
+#contact p{max-width:52ch;margin:0 auto 2rem;color:rgba(255,255,255,.85)}
+#contact .actions{justify-content:center}
+footer{padding:2.2rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.8rem 2rem;align-items:center;justify-content:space-between}
+footer a{color:inherit}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .about,.post{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .post figure{min-height:0;aspect-ratio:16/9}
+  .stats ul{grid-template-columns:repeat(2,1fr)}
+  .stats li:nth-child(3){border-left:0}.stats li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
+}
+@media (max-width:760px){
+  #menu-btn{display:grid}
+  .nav nav{position:absolute;top:68px;left:0;right:0;margin:0;flex-direction:column;gap:0;padding:.6rem 1.25rem 1.2rem;background:var(--bg);color:var(--ink);box-shadow:0 12px 24px -12px rgba(0,0,0,.35);display:none}
+  .nav.open nav{display:flex}
+  .nav.open{background:var(--bg);color:var(--ink)}
+  .nav nav a{padding:.8rem .6rem;border-radius:10px;font-size:1.05rem}
+  .nav .wrap{gap:.6rem}.brand{margin-right:auto}
+  .pi{grid-template-columns:1fr;text-align:center;justify-items:center}.pi .actions{justify-content:center}
+  .pub{grid-template-columns:3.4rem 1fr;padding:1rem 1.1rem}.pub .tag{grid-column:2}
+  .search{max-width:none;margin-left:0}
+  .hero .wrap{padding-bottom:3.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.hero>img{animation:none}.reveal{opacity:1;transform:none;transition:none}
+  .btn:hover,.card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="34" height="34">LAIR @ NYU</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#people">People</a>
+      <a href="#publications">Publications</a>
+      <a href="#news">News</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch between light and dark theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <img src="assets/hero-auv.webp" alt="An autonomous underwater vehicle gliding through open water" width="2000" height="1122" fetchpriority="high">
+    <div class="wrap">
+      <span class="eyebrow">NYU Tandon School of Engineering</span>
+      <h1>Lab for Autonomous and <em>Intelligent</em> Robotics</h1>
+      <p>We develop new robotics algorithms, ML models, and control systems motivated by in-the-wild applications, from shipwrecks and sharks to factory floors.</p>
+      <div class="actions">
+        <a class="btn primary" href="#research">Explore our research</a>
+        <a class="btn ghost" href="#publications">Publications</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats" aria-label="The lab in numbers">
+    <ul class="wrap">
+      <li><b>119</b><span>Publications</span></li>
+      <li><b>100</b><span>Alumni</span></li>
+      <li><b>5</b><span>Home institutions</span></li>
+      <li><b>25</b><span>Years of published work</span></li>
+    </ul>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="reveal">
+        <span class="eyebrow">About the lab</span>
+        <p class="lead">The Lab for Autonomous and Intelligent Robotics is a university research lab at NYU that develops new robotics algorithms, ML models, and control systems motivated by in-the-wild applications.</p>
+        <p>Originally focused on multi-robot systems and motion planning, the lab&rsquo;s work has been applied to marine biology, archaeology, autonomous driving, security systems, and oceanography.</p>
+        <ul class="chips" aria-label="Application areas">
+          <li>Marine biology</li><li>Archaeology</li><li>Autonomous driving</li><li>Security systems</li><li>Oceanography</li><li>Multi-robot systems</li><li>Motion planning</li>
+        </ul>
+      </div>
+      <aside class="journey reveal">
+        <h3>The lab&rsquo;s journey</h3>
+        <p><small>The LAIR has travelled with Professor Christopher Clark throughout his career, and so has had many home institutions: the University of Waterloo, Cal Poly SLO, Princeton University, Harvey Mudd College, and now NYU.</small></p>
+        <ol>
+          <li>University of Waterloo</li>
+          <li>Cal Poly San Luis Obispo</li>
+          <li>Princeton University</li>
+          <li>Harvey Mudd College</li>
+          <li class="now">New York University<small>Tandon School of Engineering, since January 2026</small></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="eyebrow">Research</span><h2>Current projects</h2></div>
+        <p>Robots that work outside the lab: underwater, on the surface, and on the factory floor.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <figure><img src="assets/project-bimanual.webp" alt="Two robot arms working at an industrial conveyor" loading="lazy" width="960" height="616"></figure>
+          <div>
+            <span class="kicker">Manipulation</span>
+            <h3>Bimanual Manipulation Control via VLAs</h3>
+            <p>We are working with Co-PI Dr. Ludovic Righetti and the startup company Ultra Tech to develop new strategies for bimanipulation using Vision Language Action models. We are targeting industrial applications that are repetitive but difficult.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <figure><img src="assets/project-shark.webp" alt="A solar-powered autonomous surface vehicle at sea" loading="lazy" width="960" height="557"></figure>
+          <div>
+            <span class="kicker">Marine robotics</span>
+            <h3>Autonomous Control for Shark Tracking</h3>
+            <p>Our goal is to equip Autonomous Surface Vehicles with control algorithms for autonomous shark tracking and following. This project is a collaboration with Dr. Chris Lowe from the CSULB SharkLab.</p>
+          </div>
+        </article>
+        <article class="card reveal">
+          <figure><img src="assets/project-shipwreck.webp" alt="A yellow autonomous underwater vehicle" loading="lazy" width="960" height="539"></figure>
+          <div>
+            <span class="kicker">Underwater archaeology</span>
+            <h3>Autonomous Robot Control for Shipwreck Mapping</h3>
+            <p>Working with Dr. T. Gambin from the University of Malta, we are researching new machine-learned autonomous control algorithms to enable shipwreck circumnavigation with underwater robots. Ideally, this will provide a means of horizontal-view observations of shipwrecks.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="people">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="eyebrow">People</span><h2>The team</h2></div>
+        <p>Current members at NYU, and the 100 students who built the lab across four earlier institutions.</p>
+      </div>
+      <div class="pi reveal">
+        <img src="assets/christopher-clark.webp" alt="Christopher Clark kneeling on a dock beside an underwater robot" width="150" height="150" loading="lazy">
+        <div>
+          <span class="sub">Lab PI</span>
+          <h3>Christopher Clark</h3>
+          <p class="role">Director of Experiential Learning and MAE Industry Professor</p>
+          <div class="actions">
+            <a class="btn solid" href="https://engineering.nyu.edu/faculty/christopher-clark" target="_blank" rel="noopener">Faculty profile</a>
+            <a class="btn outline" href="mailto:c.clark@nyu.edu">c.clark@nyu.edu</a>
+          </div>
+        </div>
+      </div>
+      <h3 class="sub">Current NYU students</h3>
+      <ul class="roster reveal">
+          <li class="person"><span class="avatar" aria-hidden="true">PR</span><span><strong>Pierrick Rugery</strong><small>MS in Robotics</small></span></li>
+          <li class="person"><span class="avatar" aria-hidden="true">DC</span><span><strong>Dana Sy-Ching</strong><small>MS in Robotics</small></span></li>
+          <li class="person"><span class="avatar" aria-hidden="true">KA</span><span><strong>Kevin Angers</strong><small>MS in Robotics</small></span></li>
+          <li class="person"><span class="avatar" aria-hidden="true">GH</span><span><strong>Greta Perez-Haiek</strong><small>MS in Robotics</small></span></li>
+          <li class="person"><span class="avatar" aria-hidden="true">AS</span><span><strong>Aadhav Sivakumar</strong><small>MS in Robotics</small></span></li>
+      </ul>
+      <h3 class="sub">Alumni</h3>
+      <div class="reveal">
+        <details class="alumni">
+          <summary><span>Harvey Mudd College</span><span class="count">67</span></summary>
+          <ul>
+            <li>Emily Barr <small>HMC 2026</small></li>
+            <li>Holly Chen <small>HMC 2024</small></li>
+            <li>Alisha Chulani <small>HMC 2025</small></li>
+            <li>Angelina Rodriguez <small>HMC 2026</small></li>
+            <li>Akhil Bagaria</li>
+            <li>Russell Bingham</li>
+            <li>Jared Brauner</li>
+            <li>Ben Chasnov</li>
+            <li>Eric Contee</li>
+            <li>Matthew Cook</li>
+            <li>Alistair Dobke</li>
+            <li>Jacob Donenfield</li>
+            <li>Aman Fatehpuria</li>
+            <li>Will Ferenc</li>
+            <li>Roman Herrera</li>
+            <li>Chris Gage</li>
+            <li>Shaan Gareeb</li>
+            <li>Nick Gonzalez</li>
+            <li>Fabiha Hannan</li>
+            <li>Cherie Ho</li>
+            <li>Jerry Hsiung</li>
+            <li>Xin Huang</li>
+            <li>Kimberly Joly</li>
+            <li>Joan Jones</li>
+            <li>Hannah Kastein</li>
+            <li>Aishvarya Korde</li>
+            <li>Hannah Kyme</li>
+            <li>Sherman Lam</li>
+            <li>Chiyen Lee</li>
+            <li>Linda Li</li>
+            <li>Lauren Lieu</li>
+            <li>Yukun Lin</li>
+            <li>Zayra Lobo</li>
+            <li>Alicia Lu</li>
+            <li>Jessica Lupanow</li>
+            <li>Sean Messenger</li>
+            <li>Makoto Nara</li>
+            <li>Nandeeka Nayak</li>
+            <li>Caitlyn Ossa</li>
+            <li>Shreyasha Paudel</li>
+            <li>Andrew Pham</li>
+            <li>Taylor Peterson</li>
+            <li>Richard Piersall</li>
+            <li>Daphne Poon</li>
+            <li>Jeffrey Rutledge</li>
+            <li>Ginger Schmidt</li>
+            <li>Emily Schooley</li>
+            <li>Apoorva Sharma</li>
+            <li>Jingnan Shi</li>
+            <li>Eyassu Shimelis</li>
+            <li>Kevin Smith</li>
+            <li>Hugo So</li>
+            <li>Samantha Ting</li>
+            <li>Alex Trudeau</li>
+            <li>Olivia Tuffli</li>
+            <li>Charlee Van Eijk</li>
+            <li>Joshua Vasquez</li>
+            <li>Vaibhav Viswanathan</li>
+            <li>Yuki Wang</li>
+            <li>Zunyan Wang</li>
+            <li>Lauren West</li>
+            <li>Jane Wu</li>
+            <li>Jingbin Yang</li>
+            <li>Yi Yang</li>
+            <li>Samuel Yim</li>
+            <li>Wentao Yuan</li>
+            <li>Rowan Zellers</li>
+          </ul>
+        </details>
+        <details class="alumni">
+          <summary><span>Princeton University</span><span class="count">11</span></summary>
+          <ul>
+            <li>Dylan Shinzaki</li>
+            <li>Sarah Tang</li>
+            <li>Edward Kelley</li>
+            <li>Erin Mills</li>
+            <li>Adam Wiktor</li>
+            <li>Dexter Scobee</li>
+            <li>Kevin Mantel</li>
+            <li>Austin Walker</li>
+            <li>Andrew Boik</li>
+            <li>Yingxue Li</li>
+            <li>Anna Simpson</li>
+          </ul>
+        </details>
+        <details class="alumni">
+          <summary><span>Cal Poly San Luis Obispo</span><span class="count">12</span></summary>
+          <ul>
+            <li>William McVicker</li>
+            <li>Esfandiar Manii <small>MASc</small></li>
+            <li>Christina Forney <small>MASc</small></li>
+            <li>Jia Cheng Li</li>
+            <li>Tim Peters</li>
+            <li>Jim Bertsch</li>
+            <li>Ben Davini</li>
+            <li>Michael Boardman <small>MASc</small></li>
+            <li>Matthew Schlactman <small>MASc</small></li>
+            <li>Alex Xydes</li>
+            <li>Ryan Morton</li>
+            <li>Matthew Maxson</li>
+          </ul>
+        </details>
+        <details class="alumni">
+          <summary><span>University of Waterloo</span><span class="count">10</span></summary>
+          <ul>
+            <li>Thanh-Son Dao <small>PhD</small></li>
+            <li>Mike Peasgood <small>PhD</small></li>
+            <li>Saleh Tabandeh <small>PhD</small></li>
+            <li>Keith Leung <small>MASc</small></li>
+            <li>Jun Zhou <small>MASc</small></li>
+            <li>Hamid Bolandhemmat <small>PhD</small></li>
+            <li>Wei Wang <small>MASc</small></li>
+            <li>Luke Ng <small>PhD</small></li>
+            <li>Beverly Chow <small>MASc</small></li>
+            <li>Dave Kroetsch <small>MASc</small></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="eyebrow">Publications</span><h2>119 papers, chapters, and theses</h2></div>
+        <p>Published work from 1998 to 2023. Filter by type or search by title, author, or venue.</p>
+      </div>
+      <div class="tools">
+        <div class="tabs" role="group" aria-label="Filter by publication type">
+          <button type="button" data-type="all" aria-pressed="true">All<span>119</span></button>
+          <button type="button" data-type="journal" aria-pressed="false">Journal<span>23</span></button>
+          <button type="button" data-type="conference" aria-pressed="false">Conference<span>72</span></button>
+          <button type="button" data-type="thesis" aria-pressed="false">Theses<span>23</span></button>
+          <button type="button" data-type="book" aria-pressed="false">Book chapters<span>1</span></button>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search publications" aria-label="Search publications" autocomplete="off">
+        </label>
+      </div>
+      <div class="pubs">
+        <ul>
+          <li class="pub" data-type="conference"><span class="year">2023</span><p>Multi-Robot Expansive Planning and Trajectory Evaluation for Tracking and Localization of Marine Life, Fay, K., Giordano, M., Soto, A., Clark, C.M., Spurgeon, E., Anderson, J., Lowe, C., SAC &#x27;23: Proceedings of the 38th ACM/SIGAPP Symposium on Applied Computing — March 2023, Pages 808–815.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2023</span><p>Multi-AUV Marine Life Tracking via Single Transceiver Payloads, C. Herrera, C. Ossa, Y.J. Hwang, D. O&#x27;Neill, A. Soto, C. Clark, C. Lowe and M. Espinoza. The 22nd International Conference on Autonomous Agents and Multiagent Systems, Workshop on Autonomous Robots and MultiRobot Systems, 2023.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="journal"><span class="year">2021</span><p>Tail Control Enhances Gliding in Arboreal Lizards: An Integrative Study Using a 3D Geometric Model and Numerical Simulation, Clark, J.,  Clark, C.M., Higham T.E., Integrative and Comparative Biology, Volume 61, Issue 2, August 2021, Pages 579–588.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2020</span><p>Virtual Planning and Testing of AUV Paths for Underwater Photogrammetry, Lewis, A., Yager, K., Keller, M., Galvan, B., Bingham, R.C., Ting, S., Wu, J., Gambin, T., Clark C.M., Wood, Z.J., 15th International Joint Conference on Computer Vision, Imaging and Computer Graphics Theory and Applications.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="journal"><span class="year">2019</span><p>Multi‐AUV motion planning for archeological site mapping and photogrammetric reconstruction, Wu, J., Bingham, R.C., Ting, S., Yager, K., Wood Z.J., Gambin T., Clark C.M., Journal of Field Robotics, August 2019.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2019</span><p>Multi-Robot Path Planning Via Genetic Programming, Trudeau, A., Clark C.M., Workshop on Autonomous Robots and Multi-robot Systems (AAMAS), December 2019.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2019</span><p>Machine Learning Techniques for AUV Side Scan Sonar Data Feature Extraction as Applied to Intelligent Search for Underwater Archaeological Sites, Nayak, N., Nara, M., Gambin, T., Wood Z.J., Clark C.M., 12th Conference on Field and Service Robotics, August 2019.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2018</span><p>Acoustic Tag State Estimation with Unsynchronized Hydrophones on AUVs, Jingnan Shi, Tianyi Ma, Chi-Yen Lee, Eyassu Shimelis, Charles Van Eijk, Christopher G. Lowe and Christopher M. Clark, IEEE Intelligent Robots and Systems (IROS), 2018.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2018</span><p>Intelligent Shipwreck Search Using Autonomous Underwater Vehicles, Rutledge, J., Yuan, W., Wu, J., Freed, S., Lewis, A., Wood, Z., Gambin, T., Clark, C.M., IEEE International Conference on Robotics and Automation (ICRA), May 2018.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2018</span><p>Cinematographic and Geometric Criteria for Virtual Camera Path Generation for the Visualization of Shipwreck Data, Davis, K., Viswanathan, V.K., Clark, C.M., Gambin, T., Wood, Z., 14th International Conference on Computer Graphics Theory and Applications, 2018.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="book"><span class="year">2018</span><p>Emerging technologies and application for studies of shark biology. In: J. Carrier, M. Heithaus, C. Simpfendorfer (eds.). Use of autonomous vehicles for tracking and surveying of acoustically tagged elasmobranchs. CRC Press. Lowe, C.G., C.F. White, C.M. Clark. 2018.</p><span class="tag">Book chapter</span></li>
+          <li class="pub" data-type="journal"><span class="year">2017</span><p>A Multi-Autonomous System for Autonomous Tracking of Marine Life, Lin, Y., Hsiung, J., Piersall, R., White, C., Lowe C.G., Farrugia T.J., Clark C.M., Journal of Field Robotics, 2017.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2017</span><p>Pipeline for Reconstruction and Visualization of Underwater Marine Archaeology Sites using Photogrammetry (Winner of Best Paper Award), Seibert von Fock, S., Bilich, S., Davis, K., Viswanathan, V.K., Lobo Z., Lupanow, J., Clark, C.M., Gambin, T., Wood, Z., International Conference of Computers and their Applications (CATA) Mar., 2017.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2017</span><p>Predicting Coordinated Group Movements of Sharks with Limited Observations using AUVs, Ho, C. , Joly K., Nosal, A.P., Lowe, C.G., Clark, C.M., ACM Symposium on Applied Computing (SAC), April 2017.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2017</span><p>AUV Motion-Planning for Photogrammetric Reconstruction of Marine Archaeological Sites, Viswanathan, V.K., Lobo Z., Lupanow, J., Seibert von Fock, S., Wood, Z., Gambin, T., Clark, C.M., IEEE International Conference on Robotics and Automation (ICRA), May 2017.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="journal"><span class="year">2016</span><p>Human vs robot: Comparing the viability and utility of autonomous underwater vehicles for the acoustic telemetry tracking of marine organisms, White, C., Lin., Y., Clark, C.M., and Lowe, C.G., Journal of Experimental Marine Biology and Ecology, Vol. 485, pp. 112-118, December 2016.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2016</span><p>Incorporating Observation Error when Modeling Trust Between Multiple Robots Sharing a Common Workspace, Paudel, S. and Clark, C.M., ARMS Workshop (Autonomous Robots and Multi-Robot Systems), AAMAS, 2016.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2016</span><p>Stochastic Modeling and Control for Tracking the Periodic Movement of Marine Animals via AUVs, Smith, K., Hsiung, S., White, C., Lowe, C., Clark, C., IEEE International Conference on Intelligent Robots and Systems (IROS), 2016.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2015</span><p>Multi-Robot Mapping of Lava Tubes, Huang, X., Yang J., Storrie-Lombardi, M., Lyzenga, G., and Clark, C.M., Field and Service Robotics (FSR 2015), June, 2015.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="journal"><span class="year">2014</span><p>A Memetic Algorithm Approach for Solving the Task-based Configuration Optimization Problem in Serial Modular and Reconfigurable Robots, S. Tabandeh, Peter Won, M. Biglarbegian, W. Melek, C. M. Clark, Robotica, Vol. 34, pp. 1979-2008, October 2014.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2014</span><p>A Multi-AUV State Estimator for Determining the 3D Position of Tagged Fish, Lin, Y., Kastein, H., Peterson, T., White, C., Lowe, C.G., Clark, C.M., IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2014), 2014.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2014</span><p>Decentralized and Complete Multi-Robot Motion Planning in Confined Spaces, Wiktor, A., Scobee, D., Messenger, S., Clark, C.M., IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2014), 2014.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2014</span><p>Surface Reconstruction of Ancient Water Storage Systems, Nelson, E., Dunn, I., Forrester, J., Gambin, T., Clark, C.M., Wood, Z.J., 9th International Conference on Computer Graphics Theory and Applications (GRAPP), 2014.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="journal"><span class="year">2013</span><p>Behavioral Characterization and Particle Filter Localization of a Shovelnose Guitarfish, Xydes A., Moline M.A., Lowe C. G., Farrugia T. J., Clark C.M., Journal of Ocean Engineering, Vol. 61, pp. 1-11, March 2013.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="journal"><span class="year">2013</span><p>Tracking and Following of a Tagged Leopard Shark with an Autonomous Underwater Vehicle, Clark, C.M., Forney, C., Manii, E., Shinzaki, D., Farris, M., and Lowe, C.G., Journal of Field Robotics, Vol. 30, pp. 309-322, 2013.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="journal"><span class="year">2013</span><p>A Strategy for Optimization of Cooperative Platoon Formation, Dao T.S., Huissoon J.P., Clark C.M., International Journal of Vehicle Information and Communication Systems, Vol. 3, pp. 28-33, 2013.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2013</span><p>ROV-based Tracking of a Shallow Water Nocturnal Squid, Yim, S., Clark, C.M., Peters,, T., Prodanov, V., and Fidopiastis, P., OCEANS 2013 Conference (OCEANS 2013).</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2013</span><p>Using Time of Flight Distance Calculations for Tagged Shark Localization With an AUV, Unmanned Untethered Submersible Technology Conference (UUST 2013).</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2013</span><p>Towards Three-Dimensional Underwater Mapping Without Odometry, Dobke, A., Vasquez, J., Lieu, L., Chasnov, B., Clark, C., Dunn, I., Wood, Z., Unmanned Untethered Submersible Technology Conference (UUST 2013).</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2013</span><p>A Multi-AUV System for Cooperative Tracking and Following of Leopard Sharks, Shinzaki, D., Gage, C., Tang, S., Moline, M., Wolfe, B., Lowe, C. and Clark, C., IEEE International Conference on Robotics and Automation (ICRA 2013).</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2013</span><p>Uncertainty Visualization and Hole Filling for Geometric Models of Ancient Water Systems, Forrester, J., McVicker, W., Gambin, T., Clark, C., and Wood, Z., 4th International Conference on Information Visualization Theory and Applications (IVAPP 2013).</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="journal"><span class="year">2012</span><p>Estimation of Volumetric Oxygen Concentration in a Marine Environment with an Autonomous Underwater Vehicle, Clark C.M., Hancke K., Xydes A., Hall K., Schreiber F., Klemme J., Lehr J., Moline M., Journal of Field Robotics, Vol. 30, pp. 1-16, March 2012.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="journal"><span class="year">2012</span><p>A Solution to the State Estimation Problem of Systems with Unknown Inputs, Bolandhemmat, H., Clark, C., Golnaraghi, F., Recent Patents on Mechanical Engineering, Vol. 5, pp. 102-112, March 2012.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2012</span><p>Tracking of a Tagged Leopard Shark with an AUV: Sensor Calibration and State Estimation, Forney, C., Manii, E., Farris, M., Lowe, C.G, and Clark, C.M., IEEE International Conference on Robotics and Automation (ICRA), May 2012.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2012</span><p>Multi-Robot Control for Circumnavigation of Particle Distributions, Tang, S. Shinzaki, D., M., Lowe, C.G, and Clark, C.M., International Symposium on Distributed Autonomous Robot Systems (DARS2012), Nov 2012.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2012</span><p>Trust Networks in Multi-Robot Communities, Mantel, K., and Clark, C.M., IEEE International Conference on Robotics and Biomimetics (ROBIO2012), Dec 2012.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2012</span><p>Mapping and Visualizing Ancient Water Storage Systems with an ROV An Approach Based on Fusing Stationary Scans within a Particle Filter, McVicker, W., Forrester, J., Gambin, T., Lehr, J., Wood, Z.J., and Clark, C.M., IEEE International Conference on Robotics and Biomimetics (ROBIO2012), Dec 2012.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2012</span><p>Decentralized and Complete Multi-Robot Motion Planning in Confined Spaces, Scobee, D.R. and Wiktor, A.T., Princeton University, B.S. Thesis, 2012.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2012</span><p>Autonomous Robot Control for Underwater Tunnel Mapping, Simpson, Anna K., Princeton University, Senior Thesis, 2012.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2012</span><p>Autonomous Control for Remotely Operated Vehicles, Li, Yingxue, Princeton University, Senior Thesis, 2012.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2012</span><p>Mapping of Underwater Environments with an ROV using a robotic Smart Tether in conjunction with Simultaneous Localization and Mapping (SLAM) Algorithms, Boik, Andrew, Princeton University, Senior Thesis, 2012.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2012</span><p>2D Scanning Sonar Modeling and Algorithm Development for Robots Conducting Underwater Tunnel Mapping, Walker, Austin E., Princeton University, Senior Thesis, 2012.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2012</span><p>Mapping and Visualizing Ancient Water Storage Systems with an ROV -- An Approach Based on Fusing Stationary Scans within a Particle Filter, McVicker, W., California Polytechnic State University, M.S. Thesis, 2012.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2012</span><p>Autonomous Tracking and Following of Sharks with an Autonomous Underwater Vehicle, Manii, E., California Polytechnic State University, M.S. Thesis, 2012.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="journal"><span class="year">2011</span><p>Assigning Closely-Spaced Targets to Multiple Autonomous Underwater Vehicles, Chow, B., Clark, C.M., T.S., Huissoon J.P., Journal of Ocean Technology, Vol. 6, pp. 57-77, 2011.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2011</span><p>Surface Reconstruction of Maltese Cisterns using ROV Sonar Data for Archeological Study, C. Forney, J. Forrester, B. Bagley, W. McVicker, J. White, T. Smith, J. Batryn, A. Gonzlaez, J. Lehr, T. Gambin, C. Clark and Z. Wood, International Computer Engineering Experience (ICEX), 2011</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2011</span><p>Ice Detection for Under Ice AUV Navigation, Maxson M., Moline M.A., Layton S., Johnsen G., Berge J., Clark, C.M., 21st International Offshore (Ocean) and Polar Engineering Conference (ISOPE 2011), June, 2011.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2011</span><p>Real-Time Visualizations of Ocean Data Collected by the NORUS Glider in Svalbard, Norway, Wood Z., Moline M. A., Clark C.M., Medina D., 21st International Offshore (Ocean) and Polar Engineering Conference (ISOPE 2011), June, 2011.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2011</span><p>Spectral Profiling &amp; Imaging (SPI): Extending L.I.F.E. technology for the remote exploration of life in ice Caves (R.E.L.I.C.) on Earth and Mars, Storrie-Lombardi, M.C., A.P. Hall, S. Hang, G.A. Lyzenga, C.M. Clark, B.I. Sattler, A.K. Bej, and R.B. Hoover, Instruments, Methods, and Missions for Astrobiology XIV, R.B. Hoover, et al., Editors. 2011.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2011</span><p>State Estimation for Tracking of Tagged Sharks with an AUV, Forney, C., California Polytechnic State University, M.S. Thesis, 2011.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="journal"><span class="year">2010</span><p>The Malta Cistern Mapping Project: Underwater Robot Mapping and Localization within Ancient Tunnel Systems, White, C., Hiranandani, D., Olstad, C., Buhagiar, K., Gabmin, T., Clark, C.M., Journal of Field Robotics, Vol. 27, pp. 399-411, 2010.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="journal"><span class="year">2010</span><p>Development of a Systematic and Practical Methodology for the Design of Vehicles Semi-Active Suspension Control System, BolandHemmat, H., Clark, C.M., Golnaraghi, M.F., Vehicle Dynamic Systems, Vol. 48, No. 5, pp. 567-585, May 2010.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="journal"><span class="year">2010</span><p>An Adaptive Niching Genetic Algorithm Approach for Generating Multiple Solutions of Serial Manipulator Inverse Kinematics with Applications to Modular Robots, Tabandeh, S., Melek, W., and Clark, C.M., Robotica, Vol. 28, No. 04, pp. 493-507, 2010.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2010</span><p>Multi-Robot Boundary Tracking with Phase and Workload Balancing, Boardman, B., Edmonds, J., K, and Clark, C.M., IEEE Conference on Intelligent Robotic Systems (IROS 2010), Oct 2010.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2010</span><p>Intelligent Planning and Assimilation of AUV-Obtained Measurements within a ROMS-Based Ocean Modeling System, Davini, B., California Polytechnic State University, M.S. Thesis, 2010.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2010</span><p>Multi-Robot Boundary Tracking with Workload and Phase Balancing, Boardman, M., California Polytechnic State University, M.S. Thesis, 2010.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2010</span><p>Using Monocular Vision and Image Correlation to Accomplish Autonomous Localization. Schlachtman, M., California Polytechnic State University, M.S. Thesis, 2010.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="journal"><span class="year">2009</span><p>Design and Implementation of Markov-Based Lane Localization System, Dao T.S., Clark C.M., Huissoon J.P., IEEE Transactions on Automation Science Engineering, 2009.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2009</span><p>Altruistic Task Allocation despite Unbalanced Relationships within Multi-Robot Communities, Morton, R., Bekey, G.A., and Clark, C.M., IEEE Conference on Intelligent Robots and Systems (IROS 09), Oct, 2009.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2009</span><p>Assigning Closely Spaced Targets to Multiple Autonomous Underwater Vehicles, Chow, B., Huissoon, J.P., and Clark, C.M., Unmanned Untethered Submersible Technology (UUST 09), 2009.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2009</span><p>The Malta Cistern Mapping Project: Expedition II, Clark, C.M., Hiranandani, D., White, C., Boardman, M., Schlachtman, M., Phillips, P., Kuehn, J., Gambin, T., and Buhagiar, K., Unmanned Untethered Submersible Technology (UUST 09), 2009.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2009</span><p>Underwater Robots with Sonar and Smart Tether for Underground Cistern Mapping and Exploration, Hiranandani, D., White, C., Clark, C.M., Gambin, T., and Buhagiar, K., (VAST 09), 2009.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2009</span><p>Enhanced Vehicle Recognition utilizing Sensor Fusion and Statistical Algorithms, Roussel, S., Porumamilla, H., Birdsong, C., Schuster, P., and Clark, C.M., ASME International Mechanical Engineering Congress and Exposition (IMECE 09),2009.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2009</span><p>Distributed Sensing and Observer Design for Vehicles State Estimation, Bolandhemmat, H., University of Waterloo, Ph.D. Thesis, 2009.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2009</span><p>Assigning Closely Spaced Targets to Multiple Autonomous Underwater Vehicles, Chow, B., University of Waterloo, M.A.Sc. Thesis, 2009.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="journal"><span class="year">2008</span><p>Reinforcement Learning of Adaptive Longitudinal Control for Dynamic Collaborative Driving, Ng., L., Clark, C. M., and Huissoon, J. P., International Journal of Vehicle Information and Communication Systems, Vol. 1, No. 3/4, pp. 208-228, 2008.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="journal"><span class="year">2008</span><p>Reinforcement Learning of Dynamic Collaborative Driving Part II: Lateral Adaptive Control, Ng., L., Clark, C. M., and Huissoon, J. P., International Journal of Vehicle Information and Communication Systems, Vol. 1, No. 3/4, pp. 229-248, 2008.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="journal"><span class="year">2008</span><p>Decentralized Robust Control of Modular and Reconfigurable Robots with Harmonic Drive Transmission Systems, Z. Li, W. Melek, C. Clark, Robotica Volume 27, pp. 291-302, June 2008.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="journal"><span class="year">2008</span><p>A Complete and Scalable Strategy for Coordinating Multiple Robots within Roadmaps, Peasgood, M., Clark, C., McPhee, J., IEEE Transactions on Robotics. Vol. 24, No. 2, pp. 283-292, April 2008.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2008</span><p>Altruistic Relationships for Optimizing Task Fulfillment in Robot Communities, Clark, C.M, Morton, R., and Bekey, G.A., Distributed Autonomous Robot Systems (DARS 08), Nov, 2008.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2008</span><p>Archaeology via Underwater Robots: Mapping and Localization within Maltese Cistern Systems, Clark, C.M, Olstad, C.S., Buhagiar, K., and Gambin, T., 10th International Conference on Control, Automationa, Robotics and Vision (ICARCV 08), Dec, 2008.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2008</span><p>Real time Experiments in Markov Based Lane Position Estimation Using Wireless Ad-Hoc Network, Dao, T-S., Ng, L., Clark, C. M. and Huissoon, J. P., IEEE Intelligent Vehicles Symposium (IV 08), June 4-6, 2008.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2008</span><p>Reinforcement Learning of Adaptive Longitudinal Vehicle Control for Dynamic Collaborative Driving, Ng, L., Clark, C. M. and Huissoon, J. P., IEEE Intelligent Vehicles Symposium (IV 08), June 4-6, 2008.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2008</span><p>Monocular Vision based Particle Filter Localization in Urban Environments, Leung, K. Y., Clark, C. M., and Huissoon, J. P., IEEE International Conference on Robotics and Automation, May 19-23, 2008.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2008</span><p>Toward Systematic Approaches to Design and Implement Vehicles Semi-Active Control Systems, Bolandhemmat, H., Clark, C.M., and Golnaraghi, F., ISIE08 - IEEE International Symposium on Industrial Electronics, 2008.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2008</span><p>Distributed Platoon Assignment and Lane Selection for Traffic Flow Optimization, Dao, T-S., Clark, C. M. and Huissoon, J. P., IEEE Intelligent Vehicles Symposium (IV 08),June 4-6, 2008.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2008</span><p>A Decentralized Approach to Dynamic Collaborative Driving Coordination, Dao, T.S., University of Waterloo, Ph.D. Thesis, 2008.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2008</span><p>Reinforcement Learning for Dynamic Collaborative Driving, Ng, L., University of Waterloo, Ph.D. Thesis, 2008.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="journal"><span class="year">2007</span><p>Markov-Based Lane-Positioning Using Inter-Vehicle Communication, Dao, T.S., Leung, K., Clark, C., Huissoon, J., IEEE Transactions on Intelligent Transportation Systems, Vol 8., No. 4, pp. 641-650, Dec 2007.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2007</span><p>Autonomous Control of a Differential Thrust ROV, Wang, W. and Clark, C., International Symposium on Unmanned Untethered Submersible Technology (UUST), 2007.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2007</span><p>SIFT Approach Used in Fish Tracking for Autonomous Underwater Vehicle, Zhou, J., Clark, C. and Huissoon, J.P., International Symposium on Unmanned Untethered Submersible Technology (UUST), 2007.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2007</span><p>Dynamics of Step-climbing with Deformable Wheels and Applications for Mobile Robotics, Wilhelm, A., Melek, W., Huissoon, J.P., Clark, C.M., Hirzinger, G., Sporer, N., and Fuchs, M., IEEE/RSJ Conference on Intelligent Robotics and Systems, 2007.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2007</span><p>Design of a Wheeled Mobile Robotic Platform with Variable Footprint, Wilhelm, A.,, Huissoon, J.P., Melek, W., Clark, C.M., Fuchs, M., and Hirzinger, IEEE/RSJ Conference on Intelligent Robotics and Systems, 2007.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2007</span><p>Optimized Lane Assignment Using Inter-Vehicle Communication, Dao, T.S., Clark, C.M., and Huissoon., J.P., IEEE Intelligent Vehicles Symposium, IV&#x27;07.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2007</span><p>Development and characterization of modular and reconfigurable robot joints with harmonic drive transmission systems, Z. Li, W. Melek, C. Clark, International Conference on Changeable, Agile, Reconfigurable and Virtual Production (CARV),  2007.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2007</span><p>Task Based Configuration Optimization of Modular and Reconfigurable Robots using a Multi-Solution Inverse Kinematics Solver, S. Tabandeh, W. Melek, C. Clark, International Conference on Changeable, Agile, Reconfigurable and Virtual Production (CARV), 2007.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2007</span><p>State Estimation Strategies For Autonomous Underwater Vehicle Fish Tracking Applications, Zhou, J., University of Waterloo, M.Sc. Thesis, 2007.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2007</span><p>Cooperative Navigation for teams of Mobile Robots, Peasgood, M., University of Waterloo, Ph.D. Thesis, 2007.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2007</span><p>Multi-Frame Measurement Fusion for State Estimation, Kroetsch, D., University of Waterloo, M.Sc. Thesis, 2007.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2007</span><p>Design of a Mobile Robotic Platform with Variable Footprint, Wilhelm, A., University of Waterloo, M.Sc. Thesis, 2007.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2007</span><p>Monocular Vision Based Particle Filter Localization in Urban Environments, Leung, K., University of Waterloo, M.Sc. Thesis, 2007.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2007</span><p>Development and Control of a Modular and Reconfigurable Robot with Harmonic Drive Transmission System, Li, Z., University of Waterloo, M.Sc. Thesis, 2007.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="conference"><span class="year">2006</span><p>A genetic algorithm approach to solve for multiple solutions of inverse kinematics using adaptive niching and clustering, Tabandeh S, Clark C, Melek W, IEEE World Congress on Computational Intelligence, Vancouver, BC, Canada, 2006.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2006</span><p>A Distributed Sensing System for Vehicles State Estimation, Bolandhemmat, H.R., Clark, C., Golnaraghi, M.F., ASME International Mechanical Engineering Congress and Exposition, November 2006.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2006</span><p>Complete and Scalable Multi-Robot Planning in Tunnel Environments, Peasgood, M., McPhee, J., and Clark, C.M., 1st IFAC Workshop on Multivehicle Systems (MVS &#x27;06), Oct, 2006.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2006</span><p>A Decentralized Reinforcement Learning Controller for Collaborative Driving, Ng L., Clark C., Huissoon J.P., 1st IFAC Workshop on Multi-Vehicle Systems (MVS &#x27;06). Oct 2-3, Salvador, Bahia, Brazil, 2006.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2006</span><p>Cooperative Lane-Level Positioning Using Markov Localization, Dao, T.S., Leung, K., Clark, C., Huissoon, J., International IEEE Conference on Intelligent Transportation Systems, Sept 2006.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2006</span><p>Development of a Microscopic Traffic Simulator for Inter-Vehicle Communication Application Research, Leung, K., Dao, T.S., Clark, C., Huissoon, J., International IEEE Conference on Intelligent Transportation Systems, September 2006.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2006</span><p>Geographic Information System Estimation Using Inter-Vehicle Communication, Leung, K., Dao, T.S., Clark, C., Huissoon, J., The Mechatronics Forum Biennial International Conference, June 2006.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2006</span><p>Software and Control Architecture Development of an Autonomous Vehicle, Leung, K., Clark, C., Huissoon, J., ASME International Student Conference, May 2006.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2006</span><p>Modeling and Simulation of the VideoRay Pro III Underwater Vehicle, W. Wang, and C. M. Clark, OCEANS&#x27;06 Asia Pacific IEEE, May 2006.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2006</span><p>Autonomous fish tracking by ROV using Monocular Camera, J. Zhou, C. M. Clark, 3rd Canadian Conference on Computer and Robot Vision (CRV&#x27;06).</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2006</span><p>Autonomous Control of a Differential Thrust Micro ROV, Wang, W., University of Waterloo, M.Sc. Thesis, 2006.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="journal"><span class="year">2005</span><p>Probabilistic Road Map Sampling Strategies for Multi-Robot Motion Planning, Clark, C., Journal of Robotics and Autonomous Systems, Vol. 53, No. 3/4, pp. 244-264, Dec. 2005.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">2005</span><p>Localization of Multiple Robots Equipped with Simple Sensors, Peasgood, M., Clark, C., and McPhee, J., IEEE Conference on Mechatronics and Automation, 2005.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2005</span><p>Towards Gaussian Multi-Robot SLAM as Applied to Underwater Robotics, Kroetsch, D. and Clark, C., International Symposium on Unmanned Untethered Submersible Technology (UUST), 2005.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="journal"><span class="year">2004</span><p>Motion Planning for Formations of Mobile Robots, Barfoot, T., Clark, C., Journal of Robotics and Autonomous Systems, Vol. 46, No. 2, pp. 65-78, Feb. 2004.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="thesis"><span class="year">2004</span><p>Dynamic Robot Networks: A Coordination Platform for Multi-Robot Systems, Clark, C., Stanford University, Ph.D. Thesis, 2004.</p><span class="tag">Thesis</span></li>
+          <li class="pub" data-type="conference"><span class="year">2003</span><p>Motion Planning for Multi-Robot Systems using Dynamic Robot Networks, Clark, C., Rock, S. and Latombe, J.C., International Conference on Robotics and Automation, Taipei, Taiwan, May, 2003.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2003</span><p>Using Dynamic Robot Networks for Motion Planning in Multi-Robot Space Systems, Clark, C., Rock, S. and Latombe, J.C., 7th International Symposium on Artificial Intelligence, Robotics and Automation in Space, May, 2003.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2003</span><p>An Integrated System for Command and Control of Cooperative Robotic Systems, Clark, C., Frew, E. W., Jones, H.L., and Rock, S. M., 11th International Conference on Advanced Robotics, June, 2003.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2002</span><p>Applying Kinodynamic Randomized Motion Planning with a Dynamic Priority System to Multi-Robot Space Systems, Clark, C., Bretl, T., and Rock, S., IEEE Aerospace Conference, March, 2002.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2002</span><p>Kinematic Path-planning for Formations of Mobile Robots with a Nonholonomic Constraint, Barfoot, T., Clark, C., Rock, S., and D&#x27;Eleuterio, G., International Conference on Intelligent Robots and Systems, September, 2002.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">2001</span><p>Randomized Motion Planning for Groups of Nonholonomic Robots, Clark, C., and Rock, S., International Symposium on Artificial Intelligence, Robotics, and Automation in Space, June 2001.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="journal"><span class="year">2000</span><p>Robotic System Sensitivity to Neural Network Learning Rate: Theory, Simulation and Experiments, Clark, C., and Mills, J.K., International Journal of Robotics Research, Vol. 19, No. 10, pp. 955-968, October 2000.</p><span class="tag">Journal</span></li>
+          <li class="pub" data-type="conference"><span class="year">1999</span><p>Robotic System Sensitivity to Neural Network Learning Rate, Clark, C., Chen, P.C.Y. and Mills, J.K., IEEE Hong Kong Symposium on Robotics and Control, July, 1999.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">1999</span><p>Comparison of Performance of Neural Network Controller Architectures: Error Back Propagation, Mixture of Expert, and &#x27;Move&#x27; Neural Network Architectures on Industrial Robot Trajectory Following Tasks, Clark, C. and Mills, J.K., International Conference on Advanced Manufacturing Technology, June, 1999.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">1998</span><p>Increasing Production of Robot Manipulators with Neural Networks, Clark, C. and Mills, J.K., CSME FORUM, May 1998.</p><span class="tag">Conference</span></li>
+          <li class="pub" data-type="conference"><span class="year">1998</span><p>Development of a Neural Network Module for Improving the Performance of a Commercial Robot, Chen, P.C.Y., Ogilvie, A., Clark, C., Zhou, K., Mills, J.K., World Automation Congress, May, 1998.</p><span class="tag">Conference</span></li>
+        </ul>
+        <p id="empty" hidden>No publications match that search.</p>
+      </div>
+      <div class="pub-foot">
+        <span id="pub-status" aria-live="polite"></span>
+        <button class="btn outline" id="more" type="button">Show all</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><span class="eyebrow">News</span><h2>Latest from the lab</h2></div>
+      </div>
+      <article class="post reveal">
+        <figure><img src="assets/news-welcome.webp" alt="A small quadruped robot with pink cable ears at sunset" loading="lazy" width="1200" height="800"></figure>
+        <div>
+          <time datetime="2026-01-18">January 18, 2026</time>
+          <h3>Welcome! The LAIR joins NYU</h3>
+          <p>This week the LAIR - Lab for Autonomous and Intelligent Robotics - has officially moved to NYU&#x27;s Tandon School of engineering. I have already met many great faculty, students and staff. The timing is perfect as we have recently launched NYU&#x27;s Center for Robotics and Embodied Intelligence.</p>
+          <p class="by">Christopher Clark</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Work with the LAIR</h2>
+      <p>Interested in our research, a collaboration, or joining the lab? Get in touch with Professor Clark.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:c.clark@nyu.edu">c.clark@nyu.edu</a>
+        <a class="btn ghost" href="https://engineering.nyu.edu/faculty/christopher-clark" target="_blank" rel="noopener">NYU faculty profile</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Lab for Autonomous and Intelligent Robotics, New York University</span>
+    <span><a href="legacy/">Previous version of this site</a></span>
+  </div>
+</footer>
+
+<script>
+const root = document.documentElement, nav = document.getElementById('nav');
+// theme
+document.getElementById('theme-btn').addEventListener('click', () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('lair-theme', root.dataset.theme); } catch (e) {}
+});
+// nav: solid after the hero top, mobile menu, current section
+const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const menuBtn = document.getElementById('menu-btn');
+menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', nav.classList.toggle('open')));
+const links = [...document.querySelectorAll('#nav nav a')];
+links.forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }));
+const spy = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.hash === '#' + en.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+// publications: type tabs + search + show more
+const pubs = [...document.querySelectorAll('.pub')], tabs = [...document.querySelectorAll('.tabs button')];
+const q = document.getElementById('q'), more = document.getElementById('more'), status = document.getElementById('pub-status'), empty = document.getElementById('empty');
+const PAGE = 12; let type = 'all', expanded = false;
+pubs.forEach(p => p.dataset.text = p.textContent.toLowerCase());
+function render() {
+  const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const match = pubs.filter(p => (type === 'all' || p.dataset.type === type) && words.every(w => p.dataset.text.includes(w)));
+  const limit = expanded || words.length ? Infinity : PAGE;
+  pubs.forEach(p => p.hidden = true);
+  match.slice(0, limit).forEach(p => p.hidden = false);
+  const shown = Math.min(match.length, limit);
+  empty.hidden = match.length > 0;
+  status.textContent = match.length ? `Showing ${shown} of ${match.length} publication${match.length === 1 ? '' : 's'}` : '';
+  more.hidden = match.length <= PAGE || words.length > 0;
+  more.textContent = expanded ? 'Show fewer' : `Show all ${match.length}`;
+}
+tabs.forEach(b => b.addEventListener('click', () => { type = b.dataset.type; expanded = false; tabs.forEach(t => t.setAttribute('aria-pressed', t === b)); render(); }));
+q.addEventListener('input', render);
+more.addEventListener('click', () => { expanded = !expanded; render(); if (!expanded) document.getElementById('publications').scrollIntoView(); });
+render();
+</script>
+</body>
+</html>
