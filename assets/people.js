@@ -100,7 +100,7 @@ window.LAIR_PEOPLE = [
     "area": "Underwater manipulation, in-context learning",
     "email": "lim2045@nyu.edu",
     "photo": "assets/people/luca-macesanu.webp",
-    "website": "",
+    "website": "https://lucamacesanu.github.io/",
     "bio": ""
   },
   {
