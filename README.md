@@ -59,7 +59,7 @@ Then open <http://localhost:8000/>.
 
 - **Add a member**: add an `<li>` to the `members` list in `people.html`, with its card linking to `person.html?id=<id>`, and add an entry with the same `id` to `assets/people.js`.
 - **Edit a profile**: in `assets/people.js`, set `website` (a full URL) and `bio` (a few sentences on their research; a blank line starts a new paragraph). Empty fields are left off the page.
-- **Add a publication**: add an `<li class="pub" data-type="...">` at the top of the list in `publications.html`. `data-type` is one of `preprint`, `journal`, `conference`, `book`, `thesis`. The counts on the filter tabs are written by hand, so update those too.
+- **Add a publication**: add an `<li data-type="...">` to its year in `publications.html`, newest first, holding `<span class="t">Title</span> <span class="a">Authors</span> <span class="v">Venue, date. [links]</span>`. `data-type` is one of `preprint`, `journal`, `conference`, `book`, `thesis`.
 - **Add a project**: copy one of the `<li>` blocks in the `index` list in `research.html`.
 - **Add a news item**: add an `<li>` at the top of the `entries` list in `index.html`.
 

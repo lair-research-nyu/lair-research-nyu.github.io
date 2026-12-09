@@ -195,3 +195,11 @@ details.alum .alumni{padding-bottom:1rem;columns:4}
 .profile .area{color:var(--muted);font-size:1.1rem;margin-bottom:1rem}
 .profile .links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0}
 @media (max-width:640px){.profile .pi img,.profile .pi .av{max-width:200px}}
+
+/* Publications: title on its own line, then authors, then venue. */
+.pubs li{margin-bottom:1.1rem}
+.pubs .t,.pubs .a,.pubs .v{display:block}
+.pubs .t{font-weight:600;line-height:1.35}
+.pubs .a{font-size:.95rem;margin-top:.15rem}
+.pubs .v{font-size:.92rem;color:var(--muted);font-style:italic}
+.pubs .v a{font-style:normal;margin-left:.15rem}
