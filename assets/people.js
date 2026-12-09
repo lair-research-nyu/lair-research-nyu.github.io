@@ -1,6 +1,7 @@
 // One entry per current member. person.html?id=<id> shows the entry as a profile page.
-// website: full URL of a personal site. bio: a few sentences on their research.
-// Either may be left empty: the profile simply leaves it out.
+// program: degree program, e.g. "M.S. Robotics". website: full URL of a personal site.
+// bio: a few sentences on their research.
+// Any of these may be left empty: the profile simply leaves it out.
 window.LAIR_PEOPLE = [
   {
     "id": "hagop-stephanos-abedjian",
@@ -14,6 +15,7 @@ window.LAIR_PEOPLE = [
   {
     "id": "kevin-angers",
     "name": "Kevin Angers",
+    "program": "M.S. Electrical Engineering",
     "area": "RL for VLAs and World Models",
     "email": "ka3658@nyu.edu",
     "photo": "assets/people/kevin-angers.webp",
@@ -113,11 +115,12 @@ window.LAIR_PEOPLE = [
   {
     "id": "neer-patel",
     "name": "Neer Patel",
-    "area": "Shark tracking",
+    "program": "M.S. Robotics",
+    "area": "Computer Vision and RL for Autonomous Surface Vessel",
     "email": "np3312@nyu.edu",
-    "photo": "",
-    "website": "",
-    "bio": ""
+    "photo": "assets/people/neer-patel.webp",
+    "website": "https://patelneer.com/",
+    "bio": "At LAIR, Neer works on monocular RGB perception for autonomous surface vessels. His research focuses on detecting small, dynamic obstacles like buoys, swimmers and surfers using water segmentation and learned detection, estimating their distance, and tracking them over time so the vessel can avoid them safely."
   },
   {
     "id": "greta-perez-haiek",

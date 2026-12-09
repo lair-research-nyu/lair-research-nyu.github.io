@@ -53,7 +53,8 @@
     : el('div', { className: 'av', textContent: p.name.replace(/\(.*?\)/g, '').split(/\s+/).filter(Boolean).map((w, i, a) => i === 0 || i === a.length - 1 ? w[0] : '').join('') });
   if (!p.photo) pic.setAttribute('aria-hidden', 'true');
   const text = el('div', {}, el('h1', { textContent: p.name }));
-  if (p.area) text.append(el('p', { className: 'area', textContent: p.area }));
+  const sub = [p.program, p.area].filter(Boolean).join(' · ');
+  if (sub) text.append(el('p', { className: 'area', textContent: sub }));
   if (p.bio) p.bio.split(/\n\s*\n/).forEach(para => text.append(el('p', { textContent: para })));
   const links = el('p', { className: 'links' });
   if (p.website) links.append(el('a', { href: p.website, textContent: p.website.replace(/^https?:\/\//, '').replace(/\/$/, '') }));
