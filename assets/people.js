@@ -108,11 +108,13 @@ window.LAIR_PEOPLE = [
   {
     "id": "siddarth-nilol",
     "name": "Siddarth Nilol",
-    "area": "VLA policies for manipulation",
+    "program": "MS in Data Science",
+    "area": "VLAs for test-time adaptation in robotic manipulation",
     "email": "sk12590@nyu.edu",
-    "photo": "",
+    "photo": "assets/people/siddarth-nilol.webp",
     "website": "",
-    "bio": ""
+    "linkedin": "https://www.linkedin.com/in/siddarth-nilol-k-s/",
+    "bio": "Siddarth’s research focuses on VLA models and post-training adaptation for generalizable robotic manipulation. His work aims to enable pretrained generalist policies to adapt reliably to unseen tasks through lightweight control interfaces, policy distillation, and inference-time steering."
   },
   {
     "id": "neer-patel",
