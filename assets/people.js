@@ -52,11 +52,12 @@ window.LAIR_PEOPLE = [
   {
     "id": "lakshya-jain",
     "name": "Lakshya Jain",
-    "area": "Sim-to-real, multi-robot policies",
+    "program": "B.S. Computer Engineering",
+    "area": "Real-to-Sim-to-Real for Robot Collaboration",
     "email": "lj2515@nyu.edu",
-    "photo": "",
-    "website": "",
-    "bio": ""
+    "photo": "assets/people/lakshya-jain.webp",
+    "website": "https://www.linkedin.com/in/jlakshya06/",
+    "bio": "Lakshya is interested in finding more efficient sources of data to train robots for manipulation. His current research focuses on training decentralized multi-robot VLAs with data generated in simulation. More broadly, his research interests span simulation, world models, and RL."
   },
   {
     "id": "victoria-jiang",
