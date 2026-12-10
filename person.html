@@ -58,6 +58,7 @@
   if (p.bio) p.bio.split(/\n\s*\n/).forEach(para => text.append(el('p', { textContent: para })));
   const links = el('p', { className: 'links' });
   if (p.website) links.append(el('a', { href: p.website, textContent: p.website.replace(/^https?:\/\//, '').replace(/\/$/, '') }));
+  if (p.linkedin) links.append(el('a', { href: p.linkedin, textContent: 'LinkedIn' }));
   links.append(el('a', { href: 'mailto:' + p.email, textContent: p.email }));
   text.append(links);
   box.replaceChildren(pic, text);

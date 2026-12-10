@@ -1,6 +1,6 @@
 // One entry per current member. person.html?id=<id> shows the entry as a profile page.
 // program: degree program, e.g. "M.S. Robotics". website: full URL of a personal site.
-// bio: a few sentences on their research.
+// linkedin: full URL of a LinkedIn profile. bio: a few sentences on their research.
 // Any of these may be left empty: the profile simply leaves it out.
 window.LAIR_PEOPLE = [
   {
@@ -88,11 +88,12 @@ window.LAIR_PEOPLE = [
   {
     "id": "xiaoya-li",
     "name": "Xiaoya Li",
-    "area": "",
+    "program": "M.S. in Computer Engineering",
+    "area": "Multi-Object Tracking for Autonomous Surface Vehicles",
     "email": "xl6289@nyu.edu",
-    "photo": "",
-    "website": "",
-    "bio": ""
+    "photo": "assets/people/xiaoya-li.webp",
+    "website": "https://xiaoya6289.github.io",
+    "bio": "Xiaoya’s research at LAIR focuses on multi-object tracking for autonomous surface vehicles, combining probabilistic data association and state estimation to keep consistent object identities through occlusions and missed detections. She validates her methods against GPS ground truth from real-world field trials."
   },
   {
     "id": "luca-macesanu",
@@ -125,11 +126,13 @@ window.LAIR_PEOPLE = [
   {
     "id": "greta-perez-haiek",
     "name": "Greta Perez-Haiek",
-    "area": "Underwater manipulation",
+    "program": "MSc in Mechatronics & Robotics (class of 2026)",
+    "area": "VLAs & BC for dexterous manipulation in extreme environments",
     "email": "gp2583@nyu.edu",
     "photo": "assets/people/greta-perez-haiek.webp",
-    "website": "",
-    "bio": ""
+    "website": "https://mythicane.github.io/",
+    "linkedin": "https://www.linkedin.com/in/greta-perez-haiek-7722bb211",
+    "bio": "Greta's research at LAIR explores how Behavior Cloning techniques and VLAs can successfully perform dexterous manipulation tasks in unpredictably dynamic environments (i.e., underwater). She is currently working full-time as a Robot Learning Engineer at Silana Robotics, working on bringing VLAs into fashion manufacturing."
   },
   {
     "id": "matteo-piras",
